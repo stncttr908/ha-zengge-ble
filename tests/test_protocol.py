@@ -46,10 +46,11 @@ class TestProtocolSerialization(unittest.TestCase):
 
     def test_encode_query_status(self):
         inner = ZenggePayloadBuilder.query_status()
-        self.assertEqual(inner, bytes([0x71, 0x23]))
+        self.assertEqual(inner, bytes.fromhex("EA818A8B59"))
+        self.assertNotEqual(inner, ZenggePayloadBuilder.power_on())
         upper = UpperTransportLayer(seq=3, cmd_id=0x0A, payload=inner)
         frames = LowerTransportLayerEncoder.generate(upper)
-        self.assertEqual(frames[0], bytes.fromhex("000380000002030A7123"))
+        self.assertEqual(frames[0], bytes.fromhex("000380000005060AEA818A8B59"))
 
     def test_encode_hsv_red(self):
         inner = ZenggePayloadBuilder.set_hsv(hue=0, saturation=100, brightness=100)

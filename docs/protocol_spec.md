@@ -167,9 +167,9 @@ $$\text{Checksum} = \left(\sum_{i=0}^{L-1} \text{Byte}_i\right) \pmod{256}$$
 | `0x14` | 20 | `wedding` | Preset | Wedding Day Romantic Mood |
 
 #### 6. Query Device Status
-- **Inner Payload**: `0x71, 0x23` (or `0x71, 0x23, 0x94`)
+- **Inner Payload**: `0xEA, 0x81, 0x8A, 0x8B, 0x59` (non-destructive HagallBjarkan status query; note that `0x71, 0x23` is Power ON and will turn on off lamps)
 - **Full Outer Frame** (`Seq=0x07`):
-  `00 07 80 00 00 02 03 0A 71 23`
+  `00 07 80 00 00 05 06 0A EA 81 8A 8B 59`
 
 ---
 

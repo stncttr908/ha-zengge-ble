@@ -46,13 +46,14 @@ class TestTransportLayer(unittest.TestCase):
         self.assertEqual(frames[0], expected)
 
     def test_encode_query_status(self):
-        """Test encoding query status against live capture packet 44: 000380000002030A7123"""
+        """Test encoding non-destructive query status frame: 000380000005060AEA818A8B59"""
         inner = ZenggePayloadBuilder.query_status()
-        self.assertEqual(inner, bytes([0x71, 0x23]))
+        self.assertEqual(inner, bytes.fromhex("EA818A8B59"))
+        self.assertNotEqual(inner, ZenggePayloadBuilder.power_on())
 
         upper = UpperTransportLayer(seq=3, cmd_id=0x0A, payload=inner)
         frames = LowerTransportLayerEncoder.generate(upper)
-        expected = bytes.fromhex("000380000002030A7123")
+        expected = bytes.fromhex("000380000005060AEA818A8B59")
         self.assertEqual(frames[0], expected)
 
     def test_encode_hsv_red(self):

@@ -409,12 +409,13 @@ class ZenggePayloadBuilder:
 
     @classmethod
     def query_status(cls) -> bytes:
-        return bytes([0x71, 0x23])
+        """Non-destructive HagallBjarkan status query (EA 81 8A 8B 59)."""
+        return bytes.fromhex("EA818A8B59")
 
     @classmethod
     def query_status_v2(cls) -> bytes:
         """Non-destructive HagallBjarkan v2 status query (EA 81 8A 8B 59)."""
-        return bytes.fromhex("EA818A8B59")
+        return cls.query_status()
 
     @classmethod
     def power_on_v2(cls) -> bytes:
@@ -885,8 +886,7 @@ class ZenggeLampDevice:
         return await self.send_command(ZenggePayloadBuilder.power_off(), wait_response=True)
 
     async def query_status(self) -> Optional[ZenggeDeviceStatus]:
-        if self.is_carrier_wave:
-            return await self.send_command(ZenggePayloadBuilder.query_status_v2(), wait_response=True)
+        """Query current device status without altering power state."""
         return await self.send_command(ZenggePayloadBuilder.query_status(), wait_response=True)
 
     async def set_rgb(

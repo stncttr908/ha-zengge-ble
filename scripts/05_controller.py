@@ -386,7 +386,8 @@ class ZenggePayloadBuilder:
 
     @classmethod
     def query_status(cls) -> bytes:
-        return bytes([0x71, 0x23])
+        """Non-destructive HagallBjarkan status query (EA 81 8A 8B 59)."""
+        return bytes.fromhex("EA818A8B59")
 
     @classmethod
     def set_rgb(cls, r: int, g: int, b: int) -> bytes:

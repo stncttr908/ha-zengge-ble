@@ -14,3 +14,15 @@ htmlcov/
 # Binary artifacts & large capture dumps
 apk/
 captures/
+
+# Local Home Assistant dev runtime state & secrets
+dev_ha_config/.storage/
+dev_ha_config/.cache/
+dev_ha_config/blueprints/
+dev_ha_config/.HA_VERSION
+dev_ha_config/.ha_run.lock
+dev_ha_config/home-assistant.log*
+dev_ha_config/home-assistant_v2.db*
+dev_ha_config/secrets.yaml
+.env
+.env.*

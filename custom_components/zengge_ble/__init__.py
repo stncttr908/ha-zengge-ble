@@ -171,17 +171,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     coordinator.async_start()
 
-    try:
-        await coordinator.async_config_entry_first_refresh()
-    except Exception as err:
-        _LOGGER.debug("Initial status query for %s failed (%s); continuing setup in cached state", address, err)
-
     if device.product_id:
         _maybe_persist_product_info(device.product_id, device.led_version)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    async def _async_initial_refresh() -> None:
+        try:
+            await coordinator.async_refresh()
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.debug("Background initial status query for %s failed (%s); continuing in cached state", address, err)
+
+    entry.async_create_background_task(
+        hass,
+        _async_initial_refresh(),
+        name=f"zengge_ble_initial_refresh_{address}",
+    )
     return True
 
 
